@@ -148,7 +148,7 @@ to be email-verified before you can create an API app.
 
 **Use a company account, not your personal one.** The credentials belong to
 whichever account registers them, so if this is for the team, register it
-under something like a shared `dev@bunpro` account. It doesn't expose your
+under a shared team account rather than a personal one. It doesn't expose the
 personal account either way — see the note at the end of Part 5 — but a
 company account survives you leaving or deactivating.
 
@@ -208,9 +208,8 @@ Move-Item ~\Downloads\worker.js,~\Downloads\README.md,~\Downloads\icon-512.png ~
 > **If you already have another project open in VS Code, open a new window
 > first: File → New Window.** VS Code's terminal always starts in whatever
 > folder the window has open. Running the npm commands below inside an
-> existing project — your Bunpro repo, say — installs wrangler into *that*
-> project and modifies its `package.json`. One window per folder keeps them
-> separate.
+> existing project installs wrangler into *that* project and modifies its
+> `package.json`. One window per folder keeps them separate.
 
 **In VS Code:** **File → Open Folder** → select `called-out` → **Open**.
 
@@ -365,7 +364,8 @@ Press `Y`, then choose a name.
 This subdomain is **account-wide, not per-project** — every Worker you ever
 deploy on this Cloudflare account will live at
 `<worker-name>.<your-subdomain>.workers.dev`. So pick something durable and
-neutral like `bunpro`, not something specific to this app. It also has to be
+neutral — your team or company name works well — rather than something
+specific to this app. It also has to be
 globally unique across all Cloudflare users, so add a suffix if your first
 choice is taken.
 
@@ -666,7 +666,8 @@ at the top.
 
 You should see the settings screen.
 
-1. Click **Add keyword**. Type `Bunpro`. Click **Add**. It appears in the list.
+1. Click **Add keyword**. Type the word you want to watch — a product name,
+   a brand, your username. Click **Add**. It appears in the list.
 2. Click **Check now**.
 3. Within a few seconds you should get a DM if anything matching turned up in
    the last 24 hours.
@@ -705,7 +706,7 @@ Two things to know before you announce it:
 gain no access to your Reddit or X account.
 
 **X costs scale with how many people watch the same term.** Each person's
-search runs separately, so five people watching "Bunpro" means five searches
+search runs separately, so five people watching the same word means five searches
 returning the same results, billed five times. Reddit is free, so this only
 affects X. If the team gets large, ask me about adding a shared result cache —
 it fetches each distinct keyword once and fans the results out, which stops
@@ -775,11 +776,10 @@ the top of `worker.js` and add entries, without the `r/` prefix:
 
 ```js
 subreddits: [
-  'LearnJapanese',
-  'japanese',
-  'JapaneseInTheWild',
-  'movingtojapan',
-  'anime',          // added
+  'webdev',
+  'programming',
+  'SideProject',
+  'startups',       // added
 ],
 ```
 

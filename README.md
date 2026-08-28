@@ -69,7 +69,7 @@ the unit is the post returned, not the request made. Combined with `since_id`,
 that means a poll finding nothing costs nothing — so the check interval barely
 affects the bill. What affects the bill is how many results your keyword
 attracts. A brand name pulling ~20 mentions a day lands around $3/month at
-$0.005 per read. A broad term like "japanese" pulls hundreds per poll and costs
+$0.005 per read. A broad, generic term pulls hundreds per poll and costs
 two orders of magnitude more.
 
 So: watch specific terms, not categories. Set a spending cap in the X Developer
@@ -78,16 +78,7 @@ popular than you expected. There is no logged-out or scraping shortcut worth
 building on here; X has gated logged-out search since 2023, and the syndication
 layer that still works serves profiles and individual posts, not keyword search.
 
-**Keyword matching is whole-word for ASCII, substring for Japanese.** `\b`
-doesn't work against CJK text, so 文法 matches anywhere while `bunpro` won't
-fire on "bunproof".
-
----
-
-## If you distribute it
-
-This is built as a single-workspace app: one bot token in secrets, per-user
-config in KV. Making it installable by other workspaces means adding the OAuth
-flow — a `/slack/install` and `/slack/oauth` route, storing a token per team
-ID, and looking that token up in `slack()` instead of reading
-`env.SLACK_BOT_TOKEN`. The rest of the app doesn't change.
+**Keyword matching is whole-word for ASCII, substring for CJK.** Word
+boundaries (`\b`) don't work against Chinese, Japanese or Korean text, so
+those keywords match anywhere in a string, while an ASCII keyword like
+`acme` won't fire on "acmecorp".
