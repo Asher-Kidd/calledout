@@ -1,0 +1,16 @@
+{
+  "name": "called-out",
+  "version": "1.0.0",
+  "description": "A Slack app that watches Reddit and X for your keywords and DMs you when one comes up.",
+  "main": "worker.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "wrangler": "^4.127.0"
+  }
+}

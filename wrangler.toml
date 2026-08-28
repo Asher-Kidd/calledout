@@ -1,0 +1,13 @@
+name = "called-out"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[triggers]
+crons = ["* * * * *"]
+
+[[kv_namespaces]]
+binding = "WATCH"
+id = "94e7f391451a400b986603db18ea121f"
+
+[vars]
+REDDIT_USER_AGENT = "web:called-out:v1.0 (by /u/Asherkidd)"
